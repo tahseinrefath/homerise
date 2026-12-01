@@ -218,6 +218,7 @@ img {
   z-index: 60;
   background: var(--white);
   box-shadow: 0 4px 20px rgba(17, 20, 24, 0.06);
+  overflow-x: clip;
 }
 
 .navbar-inner {
@@ -256,7 +257,7 @@ img {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 20px;
   list-style: none;
 }
 
@@ -269,11 +270,12 @@ img {
   align-items: center;
   gap: 5px;
   color: var(--text-main);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   padding: 28px 2px;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -344,12 +346,31 @@ img {
 }
 
 .nav-quote-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  height: 82px;
+  padding: 0 0 0 28px;
+  z-index: 1;
+}
+
+.nav-quote-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 60vw;
   background: var(--dark);
-  padding: 18px 18px 18px 26px;
-  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%);
+  transform: skewX(-12deg);
+  transform-origin: bottom left;
+  z-index: -1;
+}
+
+.nav-quote-wrap .btn-primary {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-drawer-btn {
